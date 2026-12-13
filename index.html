@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYCH · Gestaltify</title>
+<meta name="claude:search" content="Preview of a dark one-page landing site for NYCH, a symbolic machine-communication language. It shows the encoding pipeline, four modality operators, the MG8 file family, implementation status and links to open-source repositories. Similar to a project homepage or GitHub Pages site.">
+<meta name="description" content="NYCH is a deterministic, symbolic machine-communication language with auditable Gestalt compression, built to sit in front of language models. Open source under MIT.">
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--line:#2a313c;--text:#e6edf3;--muted:#9aa5b1;--accent:#7cc4ff;--accent2:#c9a7ff}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  a{color:var(--accent)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  .ops{font-size:34px;letter-spacing:10px;margin-bottom:12px}
+  h1{font-size:44px;margin:0 0 10px;letter-spacing:1px}
+  .tag{font-size:20px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .btns a{display:inline-block;margin:0 10px 10px 0;padding:10px 18px;border:1px solid var(--accent);border-radius:8px;text-decoration:none}
+  .btns a.primary{background:var(--accent);color:#0d1117;font-weight:600}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:24px;margin:0 0 16px}
+  .flow{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;white-space:pre-wrap;overflow-x:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:16px;font-family:ui-monospace,Menlo,monospace;color:var(--accent2)}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .op{font-size:22px}
+  ul{padding-left:20px}
+  li{margin:4px 0}
+  .label{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:1px;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+  .impl{background:#1f3a2a;color:#7ee2a8}
+  .arch{background:#2d2a45;color:#c9a7ff}
+  pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:14px}
+  footer{padding:32px 0 60px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="ops" aria-label="NYCH modality operators">👀 👁️ 🧠🗯 🙌</div>
+    <h1>NYCH</h1>
+    <p class="tag">A deterministic, symbolic language for machine communication. NYCH turns natural language into auditable Gestalt symbols and gated state that can sit in front of a language model.</p>
+    <div class="btns">
+      <a class="primary" href="https://github.com/nhartman000/nych">View on GitHub</a>
+      <a href="https://github.com/sponsors/nhartman000">Sponsor</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p>NYCH encodes text sense-first: every word or multiword phrase is resolved to a stable meaning ID, compressed into a Gestalt symbol, and recorded with how it was resolved. Nothing is guessed silently. When the encoder can't tell, it says so.</p>
+    <div class="flow">natural language
+   ↓  state roles · domain and competency · T.O.T.E-loop lookup   (deterministic, before any symbol)
+   ↓  Gestalt mapping                                            (LLM discretion under fixed rules)
+   ↓  MG8 gated execution                                        (PASS / FAIL / INTERMEDIATE)
+   ↓  .qson ledger                                               (auditable record of every event)</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Four invariant operators</h2>
+    <p>NYCH is built on Test–Operate–Test–Exit (T.O.T.E) loops. Four modality operators are permanently invariant: they are never remapped, and no other word may take their glyph.</p>
+    <div class="grid">
+      <div class="card"><div class="op">👀</div><p>Observe</p></div>
+      <div class="card"><div class="op">👁️</div><p>Internal model</p></div>
+      <div class="card"><div class="op">🧠🗯</div><p>Operative intent</p></div>
+      <div class="card"><div class="op">🙌</div><p>Execute</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The MG8 file family</h2>
+    <p>NYCH pairs with MG8, a bounded execution-container architecture for building and testing deterministic prompts.</p>
+    <div class="grid">
+      <div class="card"><h3>.mg8</h3><p>A bounded execution unit: state, constraints, orchestration, gates and ledger.</p></div>
+      <div class="card"><h3>.gst</h3><p>Gestalt State: the structured state and context a unit evaluates.</p></div>
+      <div class="card"><h3>.g8son</h3><p>Gate Sequential Object Notation: one to three deterministic conditional gates.</p></div>
+      <div class="card"><h3>.ork</h3><p>Orchestration: the ordered flow of units and gates.</p></div>
+      <div class="card"><h3>.qson</h3><p>An append-only execution-trace ledger that keeps provenance.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Where it stands</h2>
+    <span class="label impl">Implemented · nych v0.2.0</span>
+    <ul>
+      <li>Sense-first encoding with a persistent sense and Gestalt registry</li>
+      <li>Longest-first multiword Gestalt matching with protected invariants</li>
+      <li>State-role tagging, domain and competency analysis, and T.O.T.E-loop lookup</li>
+      <li>A bounded MG8 reference profile: <code>.mg8</code>, <code>.gst</code>, <code>.g8son</code>, <code>.ork</code> and <code>.qson</code> with runtime-authoritative gate evaluation</li>
+      <li>A test suite that runs against the installed wheel, not just the source tree</li>
+    </ul>
+    <span class="label arch">Architecture and research in progress</span>
+    <ul>
+      <li>Full <code>.mg8pk</code> package composition and a universal orchestration grammar</li>
+      <li>Trajectory-constrained gating with <a href="https://github.com/nhartman000/TCTA">TCTA</a></li>
+      <li>A growing, largely automated database of T.O.T.E loops</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Try it</h2>
+<pre>git clone https://github.com/nhartman000/nych.git
+cd nych
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install .
+nych encode "the unit test repair preserved the test suite"</pre>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Repositories</h2>
+    <p>All MIT licensed.</p>
+    <ul>
+      <li><a href="https://github.com/nhartman000/nych">nych</a>: the encoder and MG8 reference profile</li>
+      <li><a href="https://github.com/nhartman000/mg8">mg8</a>, <a href="https://github.com/nhartman000/gst">gst</a>, <a href="https://github.com/nhartman000/g8son">g8son</a>, <a href="https://github.com/nhartman000/qson">qson</a>: format specifications</li>
+      <li><a href="https://github.com/nhartman000/T.O.T.E-loops">T.O.T.E-loops</a>: the seed loop database</li>
+      <li><a href="https://github.com/nhartman000/TCTA">TCTA</a>: Trajectory-Constrained Transform Algebra</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Nicholas Hartman · American Milestone Inc. · NYCH is open source under the MIT License.</div>
+</footer>
+</body>
+</html>
