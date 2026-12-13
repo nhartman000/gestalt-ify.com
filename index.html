@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NYCH · Gestaltify</title>
+<title>NYCH · Gestalt-ify</title>
+<link rel="icon" type="image/svg+xml" href="/assets/gestalt-ify-mark.svg">
+<link rel="apple-touch-icon" href="/assets/gestalt-ify-mark.png">
 <meta name="claude:search" content="Preview of a dark one-page landing site for NYCH, a symbolic machine-communication language. It shows the encoding pipeline, four modality operators, the MG8 file family, implementation status and links to open-source repositories. Similar to a project homepage or GitHub Pages site.">
 <meta name="description" content="NYCH is a deterministic, symbolic machine-communication language with auditable Gestalt compression, built to sit in front of language models. Open source under MIT.">
 <style>
@@ -12,7 +14,9 @@
   body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
   a{color:var(--accent)}
   .wrap{max-width:880px;margin:0 auto;padding:0 20px}
-  header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  .brand{display:inline-block;margin-bottom:36px}
+  .brand img{display:block;height:44px;width:auto}
+  header{padding:40px 0 40px;border-bottom:1px solid var(--line)}
   .ops{font-size:34px;letter-spacing:10px;margin-bottom:12px}
   h1{font-size:44px;margin:0 0 10px;letter-spacing:1px}
   .tag{font-size:20px;color:var(--muted);margin:0 0 24px;max-width:640px}
@@ -38,6 +42,7 @@
 <body>
 <header>
   <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/gestalt-ify-logo-dark.svg" alt="Gestalt-ify" width="193" height="44"></a>
     <div class="ops" aria-label="NYCH modality operators">👀 👁️ 🧠🗯 🙌</div>
     <h1>NYCH</h1>
     <p class="tag">A deterministic, symbolic language for machine communication. NYCH turns natural language into auditable Gestalt symbols and gated state that can sit in front of a language model.</p>
